@@ -1,0 +1,54 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+struct item {
+    int id;
+    string type;
+    string name;
+    string feature;
+    string contact;
+    string date;
+    string status;
+    item *next;
+};
+
+void insertTail(item *&head, int id, string type, string name, string feature, string contact, string date);         //��������
+void fuzzySearch(item *head);                                                                                        //�ؼ���ģ������ 
+void searchByStatus(item *head);                                                                                     //��״̬���� 
+void claimById(item *head);                                                                                          //����
+void sortByDate(item *head);                                                                                         //���������� 
+void delete(item *&head);                                                                                            //ɾ�� 
+void findByName(item *head);                                                                                         //�����Ʋ��� 
+
+// �� data.txt ��ȡ��β�彨��������ͷָ��
+item *ItemList() {
+    ifstream ifile("data.txt");
+    if (!ifile.is_open()) {
+        cout << "�ļ���ʧ��" << endl;
+        return NULL;
+    }
+
+    item *head = NULL;
+    item *tail = NULL;
+    item temp;              // ��ʱ�����ȶ����ٸ��Ƹ��½ڵ�
+
+    while (ifile >> temp.id >> temp.type >> temp.name >> temp.feature
+                 >> temp.contact >> temp.date >> temp.status) {
+        item *p = new item;
+        *p = temp;
+        p->next = NULL;
+
+        if (head == NULL)
+		{
+            head = p;
+        } 
+		else
+		{
+            tail->next = p; 
+        }
+        tail = p;
+    }
+
+    ifile.close();
+    return head;
+}
