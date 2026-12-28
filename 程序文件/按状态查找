@@ -1,0 +1,24 @@
+// 按状态查询：输入「未认领」或「已认领」，输出该类所有物品
+void searchByStatus(item *head) 
+{
+    string status;
+    cout <<  "请输入状态（未认领/已认领）：";
+    while (cin >> status && status !="未认领" && status != "已认领") 
+	{
+        cout << "输入错误，请重新输入（未认领/已认领）：";  // 非法输入处理
+    }
+
+    int n = 0;
+    for (item *p = head; p; p = p->next) 
+	{     
+        if (p->status == status) 
+		{
+            cout << p->id << " " << p->type << " " << p->name << " "
+                 << p->feature << " " << p->contact << " "
+                 << p->date << " " << p->status << endl;
+            ++n;
+        }
+    }
+    if (n==0) cout << "未找到" << endl; 
+}
+
