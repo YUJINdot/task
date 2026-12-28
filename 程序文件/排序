@@ -1,0 +1,27 @@
+// 交换两个节点的数据字段（注意：不交换 next，否则会破坏链表结构）
+void turn(item *a, item *b) 
+{
+    string t;
+    t = a->type;                 a->type = b->type;         b->type = t;
+    t = a->name;                 a->name = b->name;         b->name = t;
+    t = a->feature;              a->feature = b->feature;   b->feature = t;
+    t = a->contact;              a->contact = b->contact;   b->contact = t;
+    t = a->date;                 a->date = b->date;         b->date = t;
+    t = a->status;               a->status = b->status;     b->status = t;
+}
+
+// 按发布日期升序排序
+void sortByDate(item *head) 
+{
+    if (head==NULL) return;                        // 空链表直接返回
+    for (item *i = head; i->next; i = i->next) 
+	{
+        for (item *j = head; j->next; j = j->next) 
+		{
+            if (j->date > j->next->date) 
+			{
+                turn(j, j->next);
+            }
+        }
+    }
+}
