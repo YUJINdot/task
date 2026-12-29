@@ -1,0 +1,24 @@
+// 按地点模糊查询：地点中包含关键词即命中
+void findByPlace(item *head) 
+{
+    string key;
+    cout << "请输入地点关键词：";
+    while (cin >> key && key.empty()) 
+	{
+        cout << "关键词不能为空，请重新输入：";
+    }
+
+    int n = 0;
+    for (item *p = head; p; p = p->next) 
+	{
+        if (p->place.find(key) != string::npos) 
+		{
+            cout << p->id << " " << p->type << " " << p->name << " "
+                 << p->place << " " << p->feature << " " << p->contact << " "
+                 << p->date << " " << p->status << endl;
+            ++n;
+        }
+    }
+    if (!n) cout <<  "未找到"  << endl;
+}
+
