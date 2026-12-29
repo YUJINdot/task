@@ -1,0 +1,26 @@
+// 发布函数
+void insertTail(item *&head, int id, string type, string name, string feature, string contact, string date)
+{
+    item *p = new item;
+    p->id = id;
+    p->type = type;
+    p->name = name;
+    p->feature = feature;
+    p->contact = contact;
+    p->date = date;
+    p->status = "未认领";
+    p->next = NULL;
+
+    if (head == NULL)
+    {
+        head = p;
+        return;
+    }
+
+    item *q = head;
+    while (q->next != NULL)
+    {
+        q = q->next;
+    }
+    q->next = p;
+}
