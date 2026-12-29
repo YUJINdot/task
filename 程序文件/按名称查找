@@ -1,0 +1,21 @@
+// 按物品名称精确查找
+void findByName(item *head) 
+{
+    string name;
+    cout << "请输入物品名称：";
+    cin >> name;
+
+    int n = 0;
+    for (item *p = head; p; p = p->next) {
+    	
+        if (p->name == name) 
+		{
+            cout << p->id << " " << p->type << " " << p->name << " "
+                 << p->feature << " " << p->contact << " "
+                 << p->date << " " << p->status << endl;
+            ++n;
+        }
+    }
+    if (n==0) cout << "未找到" << endl;
+}
+
