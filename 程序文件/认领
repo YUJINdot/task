@@ -1,0 +1,26 @@
+// 按编号认领：未认领改为已认领；已认领拒绝修改并提示
+void claimById(item *head) 
+{
+    int id;
+    cout << "请输入要认领的编号：";
+    cin >> id;
+
+    for (item *p = head; p; p = p->next) 
+	{
+        if (p->id == id) 
+		{
+            if (p->status =="已认领") 
+			{
+                cout << "该记录已被认领" << endl; 
+            } 
+			else 
+			{
+                p->status = "已认领"; 
+                cout << "认领成功，编号："  << id << endl;
+            }
+            return; 
+        }
+    }
+    cout <<"认领失败：未找到编号 " << id << endl; 
+}
+
