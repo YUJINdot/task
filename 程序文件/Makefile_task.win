@@ -1,0 +1,77 @@
+# Project: task (portable Makefile_task.win)
+# 可移植版本：不包含任何本机 Dev-C++ 安装路径
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o 按编号查找.o 按地点模糊查询.o 按名称查找.o 按失物招领查找.o 按状态查找.o 保存.o 查询中心.o 发布函数.o 辅助.o 关键词模糊搜索.o 建立链表读取文件.o 排序.o 认领.o 筛选.o 删除.o 统计.o 修改.o
+LINKOBJ  = $(OBJ)
+LIBS     = -static-libgcc -static-libstdc++
+BIN      = task.exe
+CXXFLAGS = -Wall
+CFLAGS   =
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+按编号查找.o: 按编号查找.cpp
+	$(CPP) -c 按编号查找.cpp -o 按编号查找.o $(CXXFLAGS)
+
+按地点模糊查询.o: 按地点模糊查询.cpp
+	$(CPP) -c 按地点模糊查询.cpp -o 按地点模糊查询.o $(CXXFLAGS)
+
+按名称查找.o: 按名称查找.cpp
+	$(CPP) -c 按名称查找.cpp -o 按名称查找.o $(CXXFLAGS)
+
+按失物招领查找.o: 按失物招领查找.cpp
+	$(CPP) -c 按失物招领查找.cpp -o 按失物招领查找.o $(CXXFLAGS)
+
+按状态查找.o: 按状态查找.cpp
+	$(CPP) -c 按状态查找.cpp -o 按状态查找.o $(CXXFLAGS)
+
+保存.o: 保存.cpp
+	$(CPP) -c 保存.cpp -o 保存.o $(CXXFLAGS)
+
+查询中心.o: 查询中心.cpp
+	$(CPP) -c 查询中心.cpp -o 查询中心.o $(CXXFLAGS)
+
+发布函数.o: 发布函数.cpp
+	$(CPP) -c 发布函数.cpp -o 发布函数.o $(CXXFLAGS)
+
+辅助.o: 辅助.cpp
+	$(CPP) -c 辅助.cpp -o 辅助.o $(CXXFLAGS)
+
+关键词模糊搜索.o: 关键词模糊搜索.cpp
+	$(CPP) -c 关键词模糊搜索.cpp -o 关键词模糊搜索.o $(CXXFLAGS)
+
+建立链表读取文件.o: 建立链表读取文件.cpp
+	$(CPP) -c 建立链表读取文件.cpp -o 建立链表读取文件.o $(CXXFLAGS)
+
+排序.o: 排序.cpp
+	$(CPP) -c 排序.cpp -o 排序.o $(CXXFLAGS)
+
+认领.o: 认领.cpp
+	$(CPP) -c 认领.cpp -o 认领.o $(CXXFLAGS)
+
+筛选.o: 筛选.cpp
+	$(CPP) -c 筛选.cpp -o 筛选.o $(CXXFLAGS)
+
+删除.o: 删除.cpp
+	$(CPP) -c 删除.cpp -o 删除.o $(CXXFLAGS)
+
+统计.o: 统计.cpp
+	$(CPP) -c 统计.cpp -o 统计.o $(CXXFLAGS)
+
+修改.o: 修改.cpp
+	$(CPP) -c 修改.cpp -o 修改.o $(CXXFLAGS)

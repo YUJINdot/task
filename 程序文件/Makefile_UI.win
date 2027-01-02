@@ -1,0 +1,26 @@
+# Project: UI (portable Makefile_UI.win)
+# 可移植版本：不包含任何本机 Dev-C++ 安装路径
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = UI.o
+LINKOBJ  = UI.o
+LIBS     = -mwindows -static-libgcc -static-libstdc++
+BIN      = UI.exe
+CXXFLAGS = -Wall
+CFLAGS   =
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+UI.o: UI.cpp
+	$(CPP) -c UI.cpp -o UI.o $(CXXFLAGS)
